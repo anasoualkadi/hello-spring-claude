@@ -1,0 +1,19 @@
+replicaCount: 1
+
+image:
+  repository: "docker.io/anasodev/hello-spring-claude"
+  pullPolicy: IfNotPresent
+  tag: "1.0.0"
+
+imagePullSecrets:
+  - name: docker-secret
+
+service:
+  # This sets the service type more information can be found here: https://kubernetes.io/docs/concepts/services-networking/service/#publishing-services-service-types
+  type: ClusterIP
+  # This sets the ports more information can be found here: https://kubernetes.io/docs/concepts/services-networking/service/#field-spec-ports
+  port: 8080
+  targetPort: 8080
+
+route:
+  host: ""

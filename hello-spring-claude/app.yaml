@@ -1,0 +1,632 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      k8s.ovn.org/pod-networks: '{"default":{"ip_addresses":["10.217.0.63/23"],"mac_address":"0a:58:0a:d9:00:3f","gateway_ips":["10.217.0.1"],"routes":[{"dest":"10.217.0.0/22","nextHop":"10.217.0.1"},{"dest":"10.217.4.0/23","nextHop":"10.217.0.1"},{"dest":"169.254.0.5/32","nextHop":"10.217.0.1"},{"dest":"100.64.0.0/16","nextHop":"10.217.0.1"}],"ip_address":"10.217.0.63/23","gateway_ip":"10.217.0.1","role":"primary"}}'
+      k8s.v1.cni.cncf.io/network-status: |-
+        [{
+            "name": "ovn-kubernetes",
+            "interface": "eth0",
+            "ips": [
+                "10.217.0.63"
+            ],
+            "mac": "0a:58:0a:d9:00:3f",
+            "default": true,
+            "dns": {}
+        }]
+      openshift.io/scc: restricted-v2
+      openshift.openshift.io/restartedAt: "2026-12-07T17:53:33.124Z"
+      seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      security.openshift.io/validated-scc-subject-type: user
+    creationTimestamp: "2026-12-07T18:18:38Z"
+    generateName: hello-spring-claude-private-5c4c576784-
+    generation: 1
+    labels:
+      app: hello-spring-claude-private
+      pod-template-hash: 5c4c576784
+    name: hello-spring-claude-private-5c4c576784-6wzsf
+    namespace: hello-spring
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: hello-spring-claude-private-5c4c576784
+      uid: 640da1bc-fec1-4721-858e-0ce2419d6657
+    resourceVersion: "61282"
+    uid: 053143ac-bef6-41e2-a497-382a4ff00c51
+  spec:
+    containers:
+    - image: docker.io/anasodev/hello-spring-claude@sha256:05855efa12eaa491ec4eb0a6dc586d73f9e385e0e6ab60c095f8412a91a53714
+      imagePullPolicy: IfNotPresent
+      name: hello-spring-claude
+      resources: {}
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        runAsNonRoot: true
+        runAsUser: 1000650000
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-wnkkc
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    imagePullSecrets:
+    - name: docker-secret
+    nodeName: crc
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext:
+      fsGroup: 1000650000
+      seLinuxOptions:
+        level: s0:c26,c0
+      seccompProfile:
+        type: RuntimeDefault
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-wnkkc
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+        - configMap:
+            items:
+            - key: service-ca.crt
+              path: service-ca.crt
+            name: openshift-service-ca.crt
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-08T15:21:38Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-07T18:18:38Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-08T15:21:41Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-08T15:21:41Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-07T18:18:38Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://a290b8b2e0ff79e0516838e5f8d2088d1127d4e2719c92104863d751eb760fca
+      image: docker.io/anasodev/hello-spring-claude:1.0.0
+      imageID: docker.io/anasodev/hello-spring-claude@sha256:05855efa12eaa491ec4eb0a6dc586d73f9e385e0e6ab60c095f8412a91a53714
+      lastState:
+        terminated:
+          exitCode: 137
+          finishedAt: null
+          message: The container could not be located when the pod was deleted.  The
+            container used to be Running
+          reason: ContainerStatusUnknown
+          startedAt: null
+      name: hello-spring-claude
+      ready: true
+      resources: {}
+      restartCount: 1
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-08T15:21:41Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1000650000
+          uid: 1000650000
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-wnkkc
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 192.168.126.11
+    hostIPs:
+    - ip: 192.168.126.11
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.217.0.63
+    podIPs:
+    - ip: 10.217.0.63
+    qosClass: BestEffort
+    resources: {}
+    startTime: "2026-12-07T18:18:38Z"
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-12-07T17:47:25Z"
+    labels:
+      app: hello-spring-claude-private
+    name: hello-spring-claude-private
+    namespace: hello-spring
+    resourceVersion: "54513"
+    uid: 861f2549-367a-4d95-ab98-601bb85da4dc
+  spec:
+    clusterIP: 10.217.5.22
+    clusterIPs:
+    - 10.217.5.22
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: hello-spring-claude-private
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "6"
+    creationTimestamp: "2026-12-07T17:42:27Z"
+    generation: 6
+    labels:
+      app: hello-spring-claude-private
+    name: hello-spring-claude-private
+    namespace: hello-spring
+    resourceVersion: "61294"
+    uid: adc299a1-ad97-424a-b405-be342098e865
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: hello-spring-claude-private
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          openshift.openshift.io/restartedAt: "2026-12-07T17:53:33.124Z"
+        labels:
+          app: hello-spring-claude-private
+      spec:
+        containers:
+        - image: docker.io/anasodev/hello-spring-claude@sha256:05855efa12eaa491ec4eb0a6dc586d73f9e385e0e6ab60c095f8412a91a53714
+          imagePullPolicy: IfNotPresent
+          name: hello-spring-claude
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: docker-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-07T17:42:27Z"
+      lastUpdateTime: "2026-12-07T18:18:39Z"
+      message: ReplicaSet "hello-spring-claude-private-5c4c576784" has successfully
+        progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2026-12-08T15:21:41Z"
+      lastUpdateTime: "2026-12-08T15:21:41Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 6
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "4"
+    creationTimestamp: "2026-12-07T18:14:43Z"
+    generation: 2
+    labels:
+      app: hello-spring-claude-private
+      pod-template-hash: 559fc4d588
+    name: hello-spring-claude-private-559fc4d588
+    namespace: hello-spring
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: hello-spring-claude-private
+      uid: adc299a1-ad97-424a-b405-be342098e865
+    resourceVersion: "56775"
+    uid: 428708f6-d74b-49e6-9852-c9635c553a14
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: hello-spring-claude-private
+        pod-template-hash: 559fc4d588
+    template:
+      metadata:
+        annotations:
+          openshift.openshift.io/restartedAt: "2026-12-07T17:53:33.124Z"
+        labels:
+          app: hello-spring-claude-private
+          pod-template-hash: 559fc4d588
+      spec:
+        containers:
+        - image: image-registry.openshift-image-registry.svc:5000/hello-spring/hello-spring-2:latest
+          imagePullPolicy: IfNotPresent
+          name: hello-spring-claude
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 2
+    replicas: 0
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "6"
+    creationTimestamp: "2026-12-07T18:18:38Z"
+    generation: 2
+    labels:
+      app: hello-spring-claude-private
+      pod-template-hash: 5c4c576784
+    name: hello-spring-claude-private-5c4c576784
+    namespace: hello-spring
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: hello-spring-claude-private
+      uid: adc299a1-ad97-424a-b405-be342098e865
+    resourceVersion: "61287"
+    uid: 640da1bc-fec1-4721-858e-0ce2419d6657
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: hello-spring-claude-private
+        pod-template-hash: 5c4c576784
+    template:
+      metadata:
+        annotations:
+          openshift.openshift.io/restartedAt: "2026-12-07T17:53:33.124Z"
+        labels:
+          app: hello-spring-claude-private
+          pod-template-hash: 5c4c576784
+      spec:
+        containers:
+        - image: docker.io/anasodev/hello-spring-claude@sha256:05855efa12eaa491ec4eb0a6dc586d73f9e385e0e6ab60c095f8412a91a53714
+          imagePullPolicy: IfNotPresent
+          name: hello-spring-claude
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: docker-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 2
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "5"
+    creationTimestamp: "2026-12-07T18:15:28Z"
+    generation: 3
+    labels:
+      app: hello-spring-claude-private
+      pod-template-hash: 69dcc79f9
+    name: hello-spring-claude-private-69dcc79f9
+    namespace: hello-spring
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: hello-spring-claude-private
+      uid: adc299a1-ad97-424a-b405-be342098e865
+    resourceVersion: "57200"
+    uid: e7a6b530-dab6-4784-89a8-9b4145d92b58
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: hello-spring-claude-private
+        pod-template-hash: 69dcc79f9
+    template:
+      metadata:
+        annotations:
+          openshift.openshift.io/restartedAt: "2026-12-07T17:53:33.124Z"
+        labels:
+          app: hello-spring-claude-private
+          pod-template-hash: 69dcc79f9
+      spec:
+        containers:
+        - image: image-registry.openshift-image-registry.svc:5000/hello-spring/hello-spring-2:latest
+          imagePullPolicy: IfNotPresent
+          name: hello-spring-claude
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: docker-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 3
+    replicas: 0
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-12-07T17:42:27Z"
+    generation: 2
+    labels:
+      app: hello-spring-claude-private
+      pod-template-hash: 8554996dd7
+    name: hello-spring-claude-private-8554996dd7
+    namespace: hello-spring
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: hello-spring-claude-private
+      uid: adc299a1-ad97-424a-b405-be342098e865
+    resourceVersion: "53674"
+    uid: 6f02a0b0-0e2a-407a-94ec-c847d7bd7950
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: hello-spring-claude-private
+        pod-template-hash: 8554996dd7
+    template:
+      metadata:
+        labels:
+          app: hello-spring-claude-private
+          pod-template-hash: 8554996dd7
+      spec:
+        containers:
+        - image: docker.io/anasodev/hello-spring-claude:1.0.0
+          imagePullPolicy: IfNotPresent
+          name: hello-spring-claude
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 2
+    replicas: 0
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "2"
+    creationTimestamp: "2026-12-07T17:44:07Z"
+    generation: 2
+    labels:
+      app: hello-spring-claude-private
+      pod-template-hash: d577f894d
+    name: hello-spring-claude-private-d577f894d
+    namespace: hello-spring
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: hello-spring-claude-private
+      uid: adc299a1-ad97-424a-b405-be342098e865
+    resourceVersion: "54633"
+    uid: e608dd42-4d09-4396-9b3d-17dfacb0a3c9
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: hello-spring-claude-private
+        pod-template-hash: d577f894d
+    template:
+      metadata:
+        annotations:
+          openshift.openshift.io/restartedAt: "2026-12-07T17:44:07.083Z"
+        labels:
+          app: hello-spring-claude-private
+          pod-template-hash: d577f894d
+      spec:
+        containers:
+        - image: docker.io/anasodev/hello-spring-claude:1.0.0
+          imagePullPolicy: IfNotPresent
+          name: hello-spring-claude
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 2
+    replicas: 0
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "3"
+    creationTimestamp: "2026-12-07T17:53:33Z"
+    generation: 2
+    labels:
+      app: hello-spring-claude-private
+      pod-template-hash: f878d79bc
+    name: hello-spring-claude-private-f878d79bc
+    namespace: hello-spring
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: hello-spring-claude-private
+      uid: adc299a1-ad97-424a-b405-be342098e865
+    resourceVersion: "57203"
+    uid: 9ca5f6e4-364f-49ff-a6ae-2bd9c349352a
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: hello-spring-claude-private
+        pod-template-hash: f878d79bc
+    template:
+      metadata:
+        annotations:
+          openshift.openshift.io/restartedAt: "2026-12-07T17:53:33.124Z"
+        labels:
+          app: hello-spring-claude-private
+          pod-template-hash: f878d79bc
+      spec:
+        containers:
+        - image: docker.io/anasodev/hello-spring-claude:1.0.0
+          imagePullPolicy: IfNotPresent
+          name: hello-spring-claude
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 2
+    replicas: 0
+    terminatingReplicas: 0
+- apiVersion: route.openshift.io/v1
+  kind: Route
+  metadata:
+    annotations:
+      openshift.io/host.generated: "true"
+    creationTimestamp: "2026-12-07T17:47:29Z"
+    generation: 2
+    labels:
+      app: hello-spring-claude-private
+    name: hello-spring-claude-private
+    namespace: hello-spring
+    resourceVersion: "54544"
+    uid: d0470017-54e7-4b45-878b-4f580356562a
+  spec:
+    host: hello-spring-claude-private-hello-spring.apps-crc.testing
+    port:
+      targetPort: 8080
+    to:
+      kind: Service
+      name: hello-spring-claude-private
+      weight: 100
+    wildcardPolicy: None
+  status:
+    ingress:
+    - conditions:
+      - lastTransitionTime: "2026-12-07T17:47:29Z"
+        status: "True"
+        type: Admitted
+      host: hello-spring-claude-private-hello-spring.apps-crc.testing
+      routerCanonicalHostname: router-default.apps-crc.testing
+      routerName: default
+      wildcardPolicy: None
+kind: List
+metadata:
+  resourceVersion: ""

@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: {{ .Release.Name }} #hello-spring-claude-private
+  name: {{ .Release.Name }}
+spec:
+  replicas: {{.Values.replicaCount}}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}
+    spec:
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets: #le secret utilise pour pull l'image de docker
+        {{- toYaml . | nindent 8}}
+      {{- end }}
+      containers:
+      - image: {{.Values.image.repository}}:{{.Values.image.tag}}
+        imagePullPolicy: {{ .Values.image.pullPolicy }} 
+        name: hello-spring-claude
+
+
